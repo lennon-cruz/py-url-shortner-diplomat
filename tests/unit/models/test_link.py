@@ -1,5 +1,5 @@
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from pydantic import ValidationError
@@ -12,7 +12,7 @@ def _valid_kwargs(**overrides):
         "link_id": uuid.uuid4(),
         "code": "abc1234",
         "target_url": "https://example.com/a",
-        "created_at": datetime(2024, 1, 15, 12, 0, tzinfo=timezone.utc),
+        "created_at": datetime(2024, 1, 15, 12, 0, tzinfo=UTC),
     }
     base.update(overrides)
     return base

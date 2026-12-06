@@ -1,10 +1,12 @@
+import re
 import uuid
 from datetime import datetime
-import base62
-import re
 from urllib.parse import urlsplit, urlunsplit
-from py_url_shortner_diplomat.models import link as models_link
+
+import base62
+
 from py_url_shortner_diplomat.models import errors as models_errors
+from py_url_shortner_diplomat.models import link as models_link
 
 # constants
 UUID_BITS = 128  # number of bits in a UUID

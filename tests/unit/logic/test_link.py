@@ -1,5 +1,5 @@
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 
@@ -10,7 +10,6 @@ from py_url_shortner_diplomat.logic.link import (
     normalize_url,
 )
 from py_url_shortner_diplomat.models import errors as models_errors
-
 
 # --- normalize_url ---
 
@@ -82,7 +81,7 @@ def test_generate_code_differs_for_different_ids():
 
 def test_create_link_builds_an_exact_link():
     link_id = uuid.UUID("12345678-1234-5678-1234-567812345678")
-    created_at = datetime(2024, 1, 15, 12, 0, tzinfo=timezone.utc)
+    created_at = datetime(2024, 1, 15, 12, 0, tzinfo=UTC)
 
     link = create_link(link_id, "Example.COM/a", created_at)
 
@@ -94,7 +93,7 @@ def test_create_link_builds_an_exact_link():
 
 def test_create_link_rejects_an_invalid_url():
     link_id = uuid.uuid4()
-    created_at = datetime(2024, 1, 15, 12, 0, tzinfo=timezone.utc)
+    created_at = datetime(2024, 1, 15, 12, 0, tzinfo=UTC)
 
     with pytest.raises(models_errors.InvalidUrlError):
         create_link(link_id, "ftp://example.com/a", created_at)

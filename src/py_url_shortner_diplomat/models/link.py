@@ -1,5 +1,6 @@
 import uuid
-from pydantic import BaseModel, HttpUrl, ConfigDict, AwareDatetime
+
+from pydantic import AwareDatetime, BaseModel, ConfigDict, HttpUrl
 
 
 class Link(BaseModel):
