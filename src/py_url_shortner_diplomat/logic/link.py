@@ -4,6 +4,7 @@ import base62
 import re
 from urllib.parse import urlsplit, urlunsplit
 from py_url_shortner_diplomat.models import link as models_link
+from py_url_shortner_diplomat.models import errors as models_errors
 
 # constants
 UUID_BITS = 128  # number of bits in a UUID
@@ -27,11 +28,11 @@ def generate_code(link_id: uuid.UUID) -> str:
 def normalize_url(url: str) -> str:
     url = url.strip()
     if not url:
-        raise ValueError("Invalid URL - URL is empty")
+        raise models_errors.InvalidUrlError("URL is empty")
     if len(url) > URL_MAX_LENGTH:  # guard check
-        raise ValueError("Invalid URL - URL is too long")
+        raise models_errors.InvalidUrlError("URL is too long")
     if any(c.isspace() for c in url):
-        raise ValueError("Invalid URL - contains whitespace")
+        raise models_errors.InvalidUrlError("URL contains whitespaces")
 
     if not SCHEME_PREFIX.match(url):
         url = "https://" + url
@@ -43,16 +44,16 @@ def normalize_url(url: str) -> str:
         )  # should not be used, but is required to satisfy the type checker
 
     except ValueError:
-        raise ValueError("Invalid URL - cannot be parsed") from None
+        raise models_errors.InvalidUrlError("URL cannot be parsed") from None
 
     if parts.username is not None or parts.password is not None:
-        raise ValueError("Invalid URL - credentials not allowed")
+        raise models_errors.InvalidUrlError("Credentials not allowed")
 
     if parts.scheme not in ALLOWED_SCHEMES:
-        raise ValueError("Invalid URL - scheme not allowed")
+        raise models_errors.InvalidUrlError("URL scheme not allowed")
 
     if parts.hostname is None:
-        raise ValueError("Invalid URL - missing hostname")
+        raise models_errors.InvalidUrlError("URL missing hostname")
 
     return urlunsplit(parts._replace(netloc=parts.netloc.lower()))
 

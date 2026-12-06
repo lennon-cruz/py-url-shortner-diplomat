@@ -9,6 +9,7 @@ from py_url_shortner_diplomat.logic.link import (
     generate_code,
     normalize_url,
 )
+from py_url_shortner_diplomat.models import errors as models_errors
 
 
 # --- normalize_url ---
@@ -38,13 +39,13 @@ def test_normalize_url_accepts(url, expected):
         ("ftp://example.com/a", "scheme"),
         ("javascript:alert(1)", None),
         ("mailto:bob@example.com", None),
-        ("https://user:pass@example.com/a", "credentials"),
+        ("https://user:pass@example.com/a", "Credentials"),
         ("https://example.com:99999/a", "cannot be parsed"),
         ("https://", "hostname"),
     ],
 )
 def test_normalize_url_rejects(url, match):
-    with pytest.raises(ValueError, match=match):
+    with pytest.raises(models_errors.InvalidUrlError, match=match):
         normalize_url(url)
 
 
@@ -95,7 +96,7 @@ def test_create_link_rejects_an_invalid_url():
     link_id = uuid.uuid4()
     created_at = datetime(2024, 1, 15, 12, 0, tzinfo=timezone.utc)
 
-    with pytest.raises(ValueError):
+    with pytest.raises(models_errors.InvalidUrlError):
         create_link(link_id, "ftp://example.com/a", created_at)
 
 
