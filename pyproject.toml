@@ -8,8 +8,12 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "dotenv>=0.9.9",
+    "fastapi>=0.166.0",
+    "psycopg[binary]>=3.3.10",
     "pybase62>=1.0.0",
     "pydantic>=2.14.4",
+    "uvicorn>=0.56.0",
 ]
 
 [project.scripts]
@@ -21,9 +25,13 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "httpx>=0.29.0",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
 
 [tool.pytest.ini_options]
 addopts = ["--import-mode=importlib"]
+
+[tool.ruff.lint]
+ignore = ["B008"]

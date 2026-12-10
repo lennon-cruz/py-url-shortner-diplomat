@@ -3,6 +3,7 @@ from datetime import UTC, datetime
 
 import pytest
 
+from py_url_shortner_diplomat.components import FakeLinkRepository
 from py_url_shortner_diplomat.controllers import link as controllers_link
 from py_url_shortner_diplomat.logic import link as logic_link
 from py_url_shortner_diplomat.models import link as models_link
@@ -15,19 +16,6 @@ from py_url_shortner_diplomat.models.errors import (
 FIXED_ID = uuid.UUID(int=2**127)
 OTHER_ID = uuid.UUID(int=2**126)
 FIXED_TIME = datetime(2026, 12, 6, 10, 0, tzinfo=UTC)
-
-
-class FakeLinkRepository:
-    def __init__(self) -> None:
-        self.by_code: dict[str, models_link.Link] = {}
-
-    def save(self, link: models_link.Link) -> None:
-        if link.code in self.by_code:
-            raise LinkAlreadyExistsError("already exists")
-        self.by_code[link.code] = link
-
-    def find_by_code(self, code: str) -> models_link.Link | None:
-        return self.by_code.get(code)
 
 
 class AlwaysCollideRepository:
