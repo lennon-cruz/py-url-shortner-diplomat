@@ -1,14 +1,19 @@
+import os
+
+from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import RedirectResponse
 
-from py_url_shortner_diplomat import config
+from py_url_shortner_diplomat import components, config
 from py_url_shortner_diplomat.adapters import link as adapters_link
-from py_url_shortner_diplomat.components import FakeLinkRepository
 from py_url_shortner_diplomat.controllers import link as controllers_link
 from py_url_shortner_diplomat.models import errors as models_errors
 from py_url_shortner_diplomat.wire.in_ import link as wire_in_link
 
-_repo = FakeLinkRepository()
+load_dotenv()
+ENV = os.getenv("ENV", "dev")
+
+_repo = components.build_repo(ENV)
 
 
 def get_repo():
