@@ -19,10 +19,16 @@ class FakeLinkRepository:
         return self.by_code.get(code)
 
 
-_conn = psycopg.connect(config.get_postgres_url())
+def _get_postgres_conn(database_url: str) -> psycopg.Connection:
+    return psycopg.connect(database_url)
+
+
+def build_postgres_repo(database_url: str) -> PostgresLinkRepository:
+    return PostgresLinkRepository(_get_postgres_conn(database_url))
 
 
 def build_repo(env: str):
     if env == "prod":
-        return PostgresLinkRepository(_conn)
+        repo = build_postgres_repo(config.get_postgres_url())
+        return repo
     return FakeLinkRepository()
