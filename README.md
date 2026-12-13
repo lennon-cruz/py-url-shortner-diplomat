@@ -229,6 +229,27 @@ uv run ruff check src tests
 
 CI runs format check, Ruff, unit tests, and integration tests on every PR.
 
+### Run the app container (against local Postgres)
+
+Postgres stays on the host via Compose; the API runs in an image.
+
+```bash
+make db_initial_setup
+
+docker build -t shortener:local .
+
+docker run --rm -p 8000:8000 \
+  -e ENV=prod \
+  -e BASE_URL=http://localhost:8000/ \
+  -e POSTGRES_USER=shortener \
+  -e POSTGRES_PASSWORD=shortener \
+  -e POSTGRES_DB=shortener \
+  -e POSTGRES_ENV=host.docker.internal \
+  -e POSTGRES_PORT=5432 \
+  shortener:local
+```
+
 ## Motivation
 
 Practice Diplomat-style boundaries in a small real service: pure `logic`, thin diplomats, and tests that don’t need the full stack for domain rules — plus Postgres integration tests that mirror production wiring.
+```
