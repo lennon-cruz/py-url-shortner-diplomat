@@ -3,6 +3,7 @@ name = "py-url-shortner-diplomat"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
+license = "MIT"
 authors = [
     { name = "Lennon Cruz", email = "lennon.jcruz@gmail.com" }
 ]

@@ -20,7 +20,7 @@ def database_url():
                 url = "postgresql://" + url[len("postgres://") :]
             migrate(url)
             yield url
-    except Exception as e:
+    except (OSError, RuntimeError, ConnectionError) as e:
         pytest.skip(f"Could not start Postgres container: {e}")
 
 
