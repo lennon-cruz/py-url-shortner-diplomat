@@ -1,4 +1,4 @@
-.PHONY: db_up db_down db_migrations db_initial_setup
+.PHONY: db_up db_down db_migrations db_initial_setup start_server test_unit test_integration test
 
 db_up:
 	docker compose up -d db
@@ -16,3 +16,11 @@ db_initial_setup: db_up
 
 start_server:
 	uv run uvicorn py_url_shortner_diplomat.main:app --reload
+
+test_unit:
+	uv run pytest tests/unit -v
+
+test_integration:
+	uv run pytest tests/integration -v -rs
+
+test: test_unit test_integration

@@ -3,19 +3,17 @@ import pytest
 from httpx import ASGITransport
 
 from py_url_shortner_diplomat.components import FakeLinkRepository
-from py_url_shortner_diplomat.diplomat.http_server import app, get_repo
+from py_url_shortner_diplomat.diplomat.http_server import create_app
 
 
 @pytest.fixture
 async def client():
-    repo = FakeLinkRepository()
-    app.dependency_overrides[get_repo] = lambda: repo
+    app = create_app(FakeLinkRepository())
     transport = ASGITransport(app=app)
     async with httpx.AsyncClient(
         transport=transport, base_url="http://test"
     ) as http_client:
         yield http_client
-    app.dependency_overrides.clear()
 
 
 @pytest.mark.anyio
