@@ -23,4 +23,27 @@ test_unit:
 test_integration:
 	uv run pytest tests/integration -v -rs
 
-test: test_unit test_integration
+lint:
+	uv run ruff check src tests --fix
+
+format:
+	uv run ruff format
+
+test: lint format test_unit test_integration
+
+docker_build:
+	docker build -t shortener:local .
+
+docker_run:
+	docker run --rm --name shortener-app -p 8000:8000 \
+		-e ENV=prod \
+		-e BASE_URL=http://localhost:8000/ \
+		-e POSTGRES_USER=shortener \
+		-e POSTGRES_PASSWORD=shortener \
+		-e POSTGRES_DB=shortener \
+		-e POSTGRES_ENV=host.docker.internal \
+		-e POSTGRES_PORT=5432 \
+		shortener:local
+
+docker_stop:
+	-docker stop shortener-app
